@@ -37,25 +37,43 @@ _last_bref = [0.0]
 
 
 def bref_table(url: str, table_id: str | None = None) -> pd.DataFrame:
-    """A stats table from a Basketball-Reference page (tables hidden in HTML comments included).
-    Sports-Reference asks for <= 20 requests a minute, so we wait 4s between calls."""
+    """A stats table from a Basketball-Reference page, read cell by cell from each cell's
+    ``data-stat`` attribute (pandas.read_html merges cells on some WNBA pages). Tables
+    hidden in HTML comments are included. Sports-Reference asks for <= 20 requests a
+    minute, so we wait 4 s between calls."""
+    from bs4 import BeautifulSoup
     wait = 4.0 - (time.time() - _last_bref[0])
     if wait > 0:
         time.sleep(wait)
     r = S.get(url, timeout=40)
     _last_bref[0] = time.time()
     r.raise_for_status()
-    html = r.text.replace("<!--", "").replace("-->", "")
-    tables = pd.read_html(io.StringIO(html), attrs={"id": table_id} if table_id else None)
-    df = max(tables, key=len)
-    if isinstance(df.columns, pd.MultiIndex):
-        df.columns = [c[-1] for c in df.columns]
-    # header rows repeat inside the table body every 20 players
-    first = df.columns[0]
-    df = df[df[first].astype(str) != first]
-    if "Player" in df:
-        df = df[df["Player"].astype(str) != "Player"]
-        df = df[~df["Player"].astype(str).str.contains("League Average", na=False)]
+    soup = BeautifulSoup(r.text.replace("<!--", "").replace("-->", ""), "lxml")
+    tables = [soup.find("table", id=table_id)] if table_id else soup.find_all("table")
+    tables = [t for t in tables if t is not None]
+    if not tables:
+        raise RuntimeError(f"no table {table_id!r}")
+    best = []
+    for t in tables:
+        rows = []
+        for tr in t.select("tbody tr"):
+            if "thead" in (tr.get("class") or []):
+                continue                       # repeated header rows
+            cells = tr.find_all(["th", "td"])
+            row = {c.get("data-stat"): c.get_text(strip=True) for c in cells if c.get("data-stat")}
+            for c in cells:                     # keep Basketball-Reference's player id
+                a = c.find("a")
+                if c.get("data-stat") in ("player", "name_display") and a is not None:
+                    row["player_href"] = a.get("href")
+            if row:
+                rows.append(row)
+        if len(rows) > len(best):
+            best = rows
+    df = pd.DataFrame(best)
+    name_col = "player" if "player" in df else "name_display" if "name_display" in df else None
+    if name_col:
+        df = df[df[name_col].astype(str).str.len() > 0]
+        df = df[~df[name_col].astype(str).str.contains("League Average", na=False)]
     return df.reset_index(drop=True)
 
 
@@ -109,6 +127,38 @@ def torvik(year: int) -> pd.DataFrame:
     return pd.read_csv(io.StringIO(text), header=None, low_memory=False)
 
 
+# ------------------------------------------------------------------ G League stats API
+def gleague_api(season: str) -> pd.DataFrame:
+    """stats.gleague.nba.com: same API as stats.nba.com, different host (which does answer)."""
+    url = "https://stats.gleague.nba.com/stats/leaguedashplayerstats"
+    params = {"LeagueID": "20", "Season": season, "SeasonType": "Regular Season", "PerMode": "Totals",
+              "MeasureType": "Base", "PaceAdjust": "N", "PlusMinus": "N", "Rank": "N", "Month": 0,
+              "OpponentTeamID": 0, "Period": 0, "LastNGames": 0, "TeamID": 0}
+    headers = {"Origin": "https://gleague.nba.com", "Referer": "https://gleague.nba.com/",
+               "Accept": "application/json, text/plain, */*", "x-nba-stats-origin": "stats",
+               "x-nba-stats-token": "true"}
+    r = S.get(url, params=params, headers=headers, timeout=45)
+    r.raise_for_status()
+    rs = r.json()["resultSets"][0]
+    return pd.DataFrame(rs["rowSet"], columns=rs["headers"])
+
+
+def bref_probe(url: str) -> pd.DataFrame:
+    """Which tables a Basketball-Reference page has (ids, row counts, first columns)."""
+    from bs4 import BeautifulSoup
+    time.sleep(4)
+    r = S.get(url, timeout=40)
+    r.raise_for_status()
+    soup = BeautifulSoup(r.text.replace("<!--", "").replace("-->", ""), "lxml")
+    out = []
+    for t in soup.find_all("table"):
+        stats = [c.get("data-stat") for c in (t.select_one("tbody tr") or t).find_all(["th", "td"])][:12]
+        links = [a.get("href") for a in t.select("tbody a")][:3]
+        out.append({"id": t.get("id"), "rows": len(t.select("tbody tr")), "stats": "|".join(map(str, stats)),
+                    "links": "|".join(map(str, links))})
+    return pd.DataFrame(out)
+
+
 # ------------------------------------------------------------------ RealGM (G League)
 def realgm(league: str, year: int, stat: str = "Totals") -> pd.DataFrame:
     """All players (not just qualified), every page of RealGM's league stats table."""
@@ -146,8 +196,11 @@ PLAN: dict[str, list[tuple[str, callable]]] = {
     "wnba_totals": [(f"{B}/wnba/years/{WNBA_YEAR}_totals.html", lambda u: bref_table(u, "totals"))],
     "wnba_advanced": [(f"{B}/wnba/years/{WNBA_YEAR}_advanced.html", lambda u: bref_table(u, "advanced"))],
     # G League: 2026-27 has barely started, so 2025-26 (complete) too
-    "gleague_totals": [("realgm dleague 2027 totals", lambda u: realgm("dleague", NBA_YEAR))],
-    "gleague_prev_totals": [("realgm dleague 2026 totals", lambda u: realgm("dleague", NBA_YEAR - 1))],
+    "gleague_totals": [("stats.gleague.nba.com 2026-27", lambda u: gleague_api(NBA_SEASON))],
+    "gleague_prev_totals": [("stats.gleague.nba.com 2025-26", lambda u: gleague_api("2025-26")),
+                            (f"{B}/gleague/years/{NBA_YEAR - 1}_totals.html", lambda u: bref_table(u))],
+    "probe_gleague_season": [(f"{B}/gleague/years/{NBA_YEAR - 1}.html", bref_probe)],
+    "probe_gleague_index": [(f"{B}/gleague/", bref_probe)],
     # NCAA 2026-27 (in progress)
     "ncaam_espn": [("espn mens-college-basketball 2027", lambda u: espn_byathlete("mens-college-basketball", NBA_YEAR))],
     "ncaaw_espn": [("espn womens-college-basketball 2027",

@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install
-        run: pip install pandas lxml html5lib requests nba_api
+        run: pip install pandas lxml html5lib requests beautifulsoup4
       - name: Fetch
         run: python scripts/fetch_data.py --out out/2026-27
       - name: Publish to the data branch
