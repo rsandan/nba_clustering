@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-11-28T17:42:48+00:00",
+  "fetched_at": "2026-11-28T17:46:34+00:00",
   "datasets": {
     "nba_totals": {
       "attempts": [
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2027_totals.html",
           "ok": true,
-          "seconds": 0.9
+          "seconds": 0.8
         }
       ],
       "ok": true,
@@ -15,6 +15,7 @@
       "columns": [
         "ranker",
         "name_display",
+        "player_href",
         "age",
         "team_name_abbr",
         "pos",
@@ -44,8 +45,7 @@
         "pf",
         "pts",
         "tpl_dbl",
-        "awards",
-        "player_href"
+        "awards"
       ]
     },
     "nba_per_game": {
@@ -53,7 +53,7 @@
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2027_per_game.html",
           "ok": true,
-          "seconds": 4.0
+          "seconds": 4.1
         }
       ],
       "ok": true,
@@ -62,6 +62,7 @@
       "columns": [
         "ranker",
         "name_display",
+        "player_href",
         "age",
         "team_name_abbr",
         "pos",
@@ -90,8 +91,7 @@
         "tov_per_g",
         "pf_per_g",
         "pts_per_g",
-        "awards",
-        "player_href"
+        "awards"
       ]
     },
     "nba_advanced": {
@@ -108,6 +108,7 @@
       "columns": [
         "ranker",
         "name_display",
+        "player_href",
         "age",
         "team_name_abbr",
         "pos",
@@ -134,8 +135,7 @@
         "dbpm",
         "bpm",
         "vorp",
-        "awards",
-        "player_href"
+        "awards"
       ]
     },
     "nba_prev_totals": {
@@ -152,6 +152,7 @@
       "columns": [
         "ranker",
         "name_display",
+        "player_href",
         "age",
         "team_name_abbr",
         "pos",
@@ -181,8 +182,7 @@
         "pf",
         "pts",
         "tpl_dbl",
-        "awards",
-        "player_href"
+        "awards"
       ]
     },
     "wnba_totals": {
@@ -190,7 +190,7 @@
         {
           "url": "https://www.basketball-reference.com/wnba/years/2026_totals.html",
           "ok": true,
-          "seconds": 3.5
+          "seconds": 3.6
         }
       ],
       "ok": true,
@@ -198,6 +198,7 @@
       "rows": 281,
       "columns": [
         "player",
+        "player_href",
         "team",
         "pos",
         "g",
@@ -222,8 +223,7 @@
         "blk",
         "tov",
         "pf",
-        "pts",
-        "player_href"
+        "pts"
       ]
     },
     "wnba_advanced": {
@@ -231,7 +231,7 @@
         {
           "url": "https://www.basketball-reference.com/wnba/years/2026_advanced.html",
           "ok": true,
-          "seconds": 3.9
+          "seconds": 3.8
         }
       ],
       "ok": true,
@@ -239,6 +239,7 @@
       "rows": 281,
       "columns": [
         "player",
+        "player_href",
         "team",
         "pos",
         "g",
@@ -261,8 +262,7 @@
         "ows",
         "dws",
         "ws",
-        "ws_per_40",
-        "player_href"
+        "ws_per_40"
       ]
     },
     "gleague_totals": {
@@ -271,7 +271,7 @@
           "url": "stats.gleague.nba.com 2026-27",
           "ok": false,
           "error": "RuntimeError: empty table",
-          "seconds": 0.8
+          "seconds": 0.6
         }
       ],
       "ok": false
@@ -281,7 +281,7 @@
         {
           "url": "stats.gleague.nba.com 2025-26",
           "ok": true,
-          "seconds": 21.3
+          "seconds": 0.6
         }
       ],
       "ok": true,
@@ -364,7 +364,7 @@
         {
           "url": "https://www.basketball-reference.com/gleague/years/2026.html",
           "ok": true,
-          "seconds": 4.4
+          "seconds": 4.3
         }
       ],
       "ok": true,
@@ -400,7 +400,7 @@
         {
           "url": "espn mens-college-basketball 2027",
           "ok": true,
-          "seconds": 54.7
+          "seconds": 28.2
         }
       ],
       "ok": true,
@@ -456,7 +456,7 @@
         {
           "url": "espn womens-college-basketball 2027",
           "ok": true,
-          "seconds": 44.6
+          "seconds": 23.2
         }
       ],
       "ok": true,
@@ -511,7 +511,7 @@
         {
           "url": "espn nba 2027",
           "ok": true,
-          "seconds": 2.5
+          "seconds": 1.9
         }
       ],
       "ok": true,
@@ -566,7 +566,7 @@
         {
           "url": "espn wnba 2026",
           "ok": true,
-          "seconds": 1.9
+          "seconds": 1.3
         }
       ],
       "ok": true,
