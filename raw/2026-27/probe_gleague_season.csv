@@ -1,0 +1,15 @@
+id,rows,stats,links
+standings_e,16,team_name|wins|losses|win_loss_pct|gb|pts_per_g|opp_pts_per_g|wins_pyth|losses_pyth,/gleague/teams/OSC/2026.html|/gleague/teams/GBO/2026.html|/gleague/teams/CLC/2026.html
+standings_w,15,team_name|wins|losses|win_loss_pct|gb|pts_per_g|opp_pts_per_g|wins_pyth|losses_pyth,/gleague/teams/SBL/2026.html|/gleague/teams/MXC/2026.html|/gleague/teams/RGV/2026.html
+standings_e,19,Central Division||||||||,/gleague/teams/GRG/2026.html|/gleague/teams/CLC/2026.html|/gleague/teams/WCB/2026.html
+standings_w,18,Central Division||||||||,/gleague/teams/SXF/2026.html|/gleague/teams/IWA/2026.html|/gleague/teams/AUS/2026.html
+team-stats-pst-team,16,ranker|team_name|g|mp|fg|fga|fg_pct|fg3|fg3a|fg3_pct|fg2|fg2a,/gleague/teams/CLC/2026.html|/gleague/teams/OSC/2026.html|/gleague/teams/SDC/2026.html
+team-stats-reg-team,31,ranker|team_name|g|mp|fg|fga|fg_pct|fg3|fg3a|fg3_pct|fg2|fg2a,/gleague/teams/GBO/2026.html|/gleague/teams/CLC/2026.html|/gleague/teams/SBL/2026.html
+team-stats-sc-team,31,ranker|team_name|g|mp|fg|fga|fg_pct|fg3|fg3a|fg3_pct|fg2|fg2a,/gleague/teams/SLC/2026.html|/gleague/teams/WCB/2026.html|/gleague/teams/IWA/2026.html
+team-stats-pst-opponent,16,ranker|team_name|g|mp|opp_fg|opp_fga|opp_fg_pct|opp_fg3|opp_fg3a|opp_fg3_pct|opp_fg2|opp_fg2a,/gleague/teams/STO/2026.html|/gleague/teams/SBL/2026.html|/gleague/teams/GBO/2026.html
+team-stats-reg-opponent,31,ranker|team_name|g|mp|opp_fg|opp_fga|opp_fg_pct|opp_fg3|opp_fg3a|opp_fg3_pct|opp_fg2|opp_fg2a,/gleague/teams/AUS/2026.html|/gleague/teams/MXC/2026.html|/gleague/teams/WIS/2026.html
+team-stats-sc-opponent,31,ranker|team_name|g|mp|opp_fg|opp_fga|opp_fg_pct|opp_fg3|opp_fg3a|opp_fg3_pct|opp_fg2|opp_fg2a,/gleague/teams/RAP/2026.html|/gleague/teams/MNE/2026.html|/gleague/teams/AUS/2026.html
+all_awards,4,None|None,/gleague/awards/mvp.html|/gleague/players/m/mccluma01d.html|/gleague/awards/roy.html
+,0,None,
+,0,None,
+,0,None,
