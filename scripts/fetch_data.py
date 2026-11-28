@@ -109,43 +109,55 @@ def torvik(year: int) -> pd.DataFrame:
     return pd.read_csv(io.StringIO(text), header=None, low_memory=False)
 
 
+# ------------------------------------------------------------------ RealGM (G League)
+def realgm(league: str, year: int, stat: str = "Totals") -> pd.DataFrame:
+    """All players (not just qualified), every page of RealGM's league stats table."""
+    frames = []
+    for page in range(1, 12):
+        url = (f"https://basketball.realgm.com/{league}/stats/{year}/{stat}/All/points/All/desc/{page}/"
+               "Regular_Season")
+        r = S.get(url, timeout=40)
+        r.raise_for_status()
+        try:
+            tables = pd.read_html(io.StringIO(r.text))
+        except ValueError:
+            break
+        df = max(tables, key=len)
+        if df.empty or (frames and df.iloc[0].tolist() == frames[-1].iloc[0].tolist()):
+            break
+        frames.append(df)
+        if len(df) < 100:
+            break
+        time.sleep(2.5)
+    if not frames:
+        raise RuntimeError("no tables")
+    return pd.concat(frames, ignore_index=True)
+
+
 # ------------------------------------------------------------------ the plan
 B = "https://www.basketball-reference.com"
 PLAN: dict[str, list[tuple[str, callable]]] = {
-    # NBA 2026-27 (in progress)
+    # NBA 2026-27 (in progress) + 2025-26 for year-over-year role changes
+    "nba_totals": [(f"{B}/leagues/NBA_{NBA_YEAR}_totals.html", lambda u: bref_table(u, "totals_stats"))],
     "nba_per_game": [(f"{B}/leagues/NBA_{NBA_YEAR}_per_game.html", lambda u: bref_table(u, "per_game_stats"))],
-    "nba_per_poss": [(f"{B}/leagues/NBA_{NBA_YEAR}_per_poss.html", lambda u: bref_table(u, "per_poss_stats"))],
     "nba_advanced": [(f"{B}/leagues/NBA_{NBA_YEAR}_advanced.html", lambda u: bref_table(u, "advanced"))],
-    "nba_api_base": [("stats.nba.com LeagueDashPlayerStats 00 Base", lambda u: nba_api_players("00", NBA_SEASON, "Base"))],
-    "nba_api_adv": [("stats.nba.com LeagueDashPlayerStats 00 Advanced",
-                     lambda u: nba_api_players("00", NBA_SEASON, "Advanced"))],
+    "nba_prev_totals": [(f"{B}/leagues/NBA_{NBA_YEAR - 1}_totals.html", lambda u: bref_table(u, "totals_stats"))],
     # WNBA 2026 (complete)
-    "wnba_per_game": [(f"{B}/wnba/years/{WNBA_YEAR}_per_game.html", lambda u: bref_table(u, "per_game"))],
-    "wnba_advanced": [(f"{B}/wnba/years/{WNBA_YEAR}_advanced.html", lambda u: bref_table(u, "advanced"))],
     "wnba_totals": [(f"{B}/wnba/years/{WNBA_YEAR}_totals.html", lambda u: bref_table(u, "totals"))],
-    "wnba_api_base": [("stats.nba.com LeagueDashPlayerStats 10 Base",
-                       lambda u: nba_api_players("10", str(WNBA_YEAR), "Base"))],
-    "wnba_api_adv": [("stats.nba.com LeagueDashPlayerStats 10 Advanced",
-                      lambda u: nba_api_players("10", str(WNBA_YEAR), "Advanced"))],
-    # G League 2026-27 (just started) and 2025-26 (complete), in case the new season is too young
-    "gleague_api_base": [("stats.nba.com LeagueDashPlayerStats 20 Base 2026-27",
-                          lambda u: nba_api_players("20", NBA_SEASON, "Base"))],
-    "gleague_api_adv": [("stats.nba.com LeagueDashPlayerStats 20 Advanced 2026-27",
-                         lambda u: nba_api_players("20", NBA_SEASON, "Advanced"))],
-    "gleague_prev_api_base": [("stats.nba.com LeagueDashPlayerStats 20 Base 2025-26",
-                               lambda u: nba_api_players("20", "2025-26", "Base"))],
-    "gleague_bref_per_game": [(f"{B}/gleague/years/{NBA_YEAR}_per_game.html", lambda u: bref_table(u)),
-                              (f"{B}/gleague/years/{NBA_YEAR - 1}_per_game.html", lambda u: bref_table(u))],
-    "gleague_espn": [("espn nba-development 2027", lambda u: espn_byathlete("nba-development", NBA_YEAR))],
+    "wnba_advanced": [(f"{B}/wnba/years/{WNBA_YEAR}_advanced.html", lambda u: bref_table(u, "advanced"))],
+    # G League: 2026-27 has barely started, so 2025-26 (complete) too
+    "gleague_totals": [("realgm dleague 2027 totals", lambda u: realgm("dleague", NBA_YEAR))],
+    "gleague_prev_totals": [("realgm dleague 2026 totals", lambda u: realgm("dleague", NBA_YEAR - 1))],
     # NCAA 2026-27 (in progress)
-    "ncaam_torvik": [("barttorvik getadvstats 2027", lambda u: torvik(NBA_YEAR))],
     "ncaam_espn": [("espn mens-college-basketball 2027", lambda u: espn_byathlete("mens-college-basketball", NBA_YEAR))],
     "ncaaw_espn": [("espn womens-college-basketball 2027",
                     lambda u: espn_byathlete("womens-college-basketball", NBA_YEAR))],
-    # ESPN fallbacks for the pro leagues
+    # Independent second source for the pro leagues, used to cross-check Basketball-Reference
     "nba_espn": [("espn nba 2027", lambda u: espn_byathlete("nba", NBA_YEAR))],
     "wnba_espn": [("espn wnba 2026", lambda u: espn_byathlete("wnba", WNBA_YEAR))],
 }
+# Not used: stats.nba.com (nba_api) times out from GitHub's runners, and barttorvik.com
+# returns 403 to scripts. Both were tried on 2026-11-28; see the first manifest in git history.
 
 
 def main():
