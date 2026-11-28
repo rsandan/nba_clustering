@@ -1,0 +1,42 @@
+name: fetch-data
+
+# Pulls the season's player stats (NBA, WNBA, G League, NCAA) and publishes them to the
+# `data` branch with a provenance manifest. Weekly during the season, or on demand.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 11 * * 1"      # Mondays, 3:17 AM Pacific
+  push:
+    branches: [update-2026-27]
+    paths: [scripts/fetch_data.py, .github/workflows/fetch-data.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install pandas lxml html5lib requests nba_api
+      - name: Fetch
+        run: python scripts/fetch_data.py --out out/2026-27
+      - name: Publish to the data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin data || true
+          if git rev-parse --verify origin/data >/dev/null 2>&1; then
+            git checkout -B data origin/data
+          else
+            git checkout --orphan data && git rm -rf . >/dev/null
+          fi
+          mkdir -p raw && rm -rf raw/2026-27 && cp -r out/2026-27 raw/2026-27
+          git add raw
+          git commit -m "Player stats $(date -u +%F)" || echo "no changes"
+          git push origin data
