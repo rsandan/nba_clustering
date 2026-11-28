@@ -48,7 +48,8 @@ def bref_table(url: str, table_id: str | None = None) -> pd.DataFrame:
     r = S.get(url, timeout=40)
     _last_bref[0] = time.time()
     r.raise_for_status()
-    soup = BeautifulSoup(r.text.replace("<!--", "").replace("-->", ""), "lxml")
+    html = r.content.decode("utf-8", errors="replace")      # the server omits the charset
+    soup = BeautifulSoup(html.replace("<!--", "").replace("-->", ""), "lxml")
     tables = [soup.find("table", id=table_id)] if table_id else soup.find_all("table")
     tables = [t for t in tables if t is not None]
     if not tables:
@@ -60,11 +61,18 @@ def bref_table(url: str, table_id: str | None = None) -> pd.DataFrame:
             if "thead" in (tr.get("class") or []):
                 continue                       # repeated header rows
             cells = tr.find_all(["th", "td"])
-            row = {c.get("data-stat"): c.get_text(strip=True) for c in cells if c.get("data-stat")}
-            for c in cells:                     # keep Basketball-Reference's player id
+            row = {}
+            for c in cells:
+                key = c.get("data-stat")
+                if not key or key in row:       # first cell wins (some WNBA rows nest cells)
+                    continue
                 a = c.find("a")
-                if c.get("data-stat") in ("player", "name_display") and a is not None:
+                if key in ("player", "name_display") and a is not None:
+                    row[key] = a.get_text(strip=True)          # the link text is just the name
                     row["player_href"] = a.get("href")
+                else:
+                    row[key] = c.find(string=True, recursive=False) or c.get_text(strip=True)
+                    row[key] = str(row[key]).strip()
             if row:
                 rows.append(row)
         if len(rows) > len(best):
