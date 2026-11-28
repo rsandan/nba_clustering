@@ -1,12 +1,58 @@
 {
-  "fetched_at": "2026-11-28T17:30:03+00:00",
+  "fetched_at": "2026-11-28T17:40:32+00:00",
   "datasets": {
+    "nba_totals": {
+      "attempts": [
+        {
+          "url": "https://www.basketball-reference.com/leagues/NBA_2027_totals.html",
+          "ok": true,
+          "seconds": 0.2
+        }
+      ],
+      "ok": true,
+      "source": "https://www.basketball-reference.com/leagues/NBA_2027_totals.html",
+      "rows": 490,
+      "columns": [
+        "Rk",
+        "Player",
+        "Age",
+        "Team",
+        "Pos",
+        "G",
+        "GS",
+        "MP",
+        "FG",
+        "FGA",
+        "FG%",
+        "3P",
+        "3PA",
+        "3P%",
+        "2P",
+        "2PA",
+        "2P%",
+        "eFG%",
+        "FT",
+        "FTA",
+        "FT%",
+        "ORB",
+        "DRB",
+        "TRB",
+        "AST",
+        "STL",
+        "BLK",
+        "TOV",
+        "PF",
+        "PTS",
+        "Trp-Dbl",
+        "Awards"
+      ]
+    },
     "nba_per_game": {
       "attempts": [
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2027_per_game.html",
           "ok": true,
-          "seconds": 0.3
+          "seconds": 4.1
         }
       ],
       "ok": true,
@@ -45,17 +91,6 @@
         "PTS",
         "Awards"
       ]
-    },
-    "nba_per_poss": {
-      "attempts": [
-        {
-          "url": "https://www.basketball-reference.com/leagues/NBA_2027_per_poss.html",
-          "ok": false,
-          "error": "ImportError: `Import beautifulsoup4` failed.  Use pip, conda, or your preferred package management tool to install the beautifulsoup4 package.",
-          "seconds": 4.1
-        }
-      ],
-      "ok": false
     },
     "nba_advanced": {
       "attempts": [
@@ -100,38 +135,62 @@
         "Awards"
       ]
     },
-    "nba_api_base": {
+    "nba_prev_totals": {
       "attempts": [
         {
-          "url": "stats.nba.com LeagueDashPlayerStats 00 Base",
-          "ok": false,
-          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
-          "seconds": 60.1
-        }
-      ],
-      "ok": false
-    },
-    "nba_api_adv": {
-      "attempts": [
-        {
-          "url": "stats.nba.com LeagueDashPlayerStats 00 Advanced",
-          "ok": false,
-          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
-          "seconds": 60.1
-        }
-      ],
-      "ok": false
-    },
-    "wnba_per_game": {
-      "attempts": [
-        {
-          "url": "https://www.basketball-reference.com/wnba/years/2026_per_game.html",
+          "url": "https://www.basketball-reference.com/leagues/NBA_2026_totals.html",
           "ok": true,
-          "seconds": 0.1
+          "seconds": 4.2
         }
       ],
       "ok": true,
-      "source": "https://www.basketball-reference.com/wnba/years/2026_per_game.html",
+      "source": "https://www.basketball-reference.com/leagues/NBA_2026_totals.html",
+      "rows": 733,
+      "columns": [
+        "Rk",
+        "Player",
+        "Age",
+        "Team",
+        "Pos",
+        "G",
+        "GS",
+        "MP",
+        "FG",
+        "FGA",
+        "FG%",
+        "3P",
+        "3PA",
+        "3P%",
+        "2P",
+        "2PA",
+        "2P%",
+        "eFG%",
+        "FT",
+        "FTA",
+        "FT%",
+        "ORB",
+        "DRB",
+        "TRB",
+        "AST",
+        "STL",
+        "BLK",
+        "TOV",
+        "PF",
+        "PTS",
+        "Trp-Dbl",
+        "Awards"
+      ]
+    },
+    "wnba_totals": {
+      "attempts": [
+        {
+          "url": "https://www.basketball-reference.com/wnba/years/2026_totals.html",
+          "ok": true,
+          "seconds": 4.0
+        }
+      ],
+      "ok": true,
+      "source": "https://www.basketball-reference.com/wnba/years/2026_totals.html",
       "rows": 281,
       "columns": [
         "Player",
@@ -204,141 +263,23 @@
         "WS/40"
       ]
     },
-    "wnba_totals": {
+    "gleague_totals": {
       "attempts": [
         {
-          "url": "https://www.basketball-reference.com/wnba/years/2026_totals.html",
-          "ok": true,
-          "seconds": 4.1
-        }
-      ],
-      "ok": true,
-      "source": "https://www.basketball-reference.com/wnba/years/2026_totals.html",
-      "rows": 281,
-      "columns": [
-        "Player",
-        "Team",
-        "Pos",
-        "G",
-        "MP",
-        "G.1",
-        "GS",
-        "MP.1",
-        "FG",
-        "FGA",
-        "FG%",
-        "3P",
-        "3PA",
-        "3P%",
-        "2P",
-        "2PA",
-        "2P%",
-        "FT",
-        "FTA",
-        "FT%",
-        "ORB",
-        "TRB",
-        "AST",
-        "STL",
-        "BLK",
-        "TOV",
-        "PF",
-        "PTS"
-      ]
-    },
-    "wnba_api_base": {
-      "attempts": [
-        {
-          "url": "stats.nba.com LeagueDashPlayerStats 10 Base",
+          "url": "realgm dleague 2027 totals",
           "ok": false,
-          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
-          "seconds": 60.1
+          "error": "HTTPError: 403 Client Error: Forbidden for url: https://basketball.realgm.com/dleague/stats/2027/Totals/All/points/All/desc/1/Regular_Season",
+          "seconds": 0.2
         }
       ],
       "ok": false
     },
-    "wnba_api_adv": {
+    "gleague_prev_totals": {
       "attempts": [
         {
-          "url": "stats.nba.com LeagueDashPlayerStats 10 Advanced",
+          "url": "realgm dleague 2026 totals",
           "ok": false,
-          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
-          "seconds": 60.1
-        }
-      ],
-      "ok": false
-    },
-    "gleague_api_base": {
-      "attempts": [
-        {
-          "url": "stats.nba.com LeagueDashPlayerStats 20 Base 2026-27",
-          "ok": false,
-          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
-          "seconds": 60.1
-        }
-      ],
-      "ok": false
-    },
-    "gleague_api_adv": {
-      "attempts": [
-        {
-          "url": "stats.nba.com LeagueDashPlayerStats 20 Advanced 2026-27",
-          "ok": false,
-          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
-          "seconds": 60.0
-        }
-      ],
-      "ok": false
-    },
-    "gleague_prev_api_base": {
-      "attempts": [
-        {
-          "url": "stats.nba.com LeagueDashPlayerStats 20 Base 2025-26",
-          "ok": false,
-          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
-          "seconds": 60.2
-        }
-      ],
-      "ok": false
-    },
-    "gleague_bref_per_game": {
-      "attempts": [
-        {
-          "url": "https://www.basketball-reference.com/gleague/years/2027_per_game.html",
-          "ok": true,
-          "seconds": 0.3
-        }
-      ],
-      "ok": true,
-      "source": "https://www.basketball-reference.com/gleague/years/2027_per_game.html",
-      "rows": 26,
-      "columns": [
-        "Season",
-        "Champion",
-        "MVP",
-        "Rookie of the Year",
-        "Points",
-        "Rebounds",
-        "Assists"
-      ]
-    },
-    "gleague_espn": {
-      "attempts": [
-        {
-          "url": "espn nba-development 2027",
-          "ok": false,
-          "error": "RuntimeError: empty table",
-          "seconds": 0.7
-        }
-      ],
-      "ok": false
-    },
-    "ncaam_torvik": {
-      "attempts": [
-        {
-          "url": "barttorvik getadvstats 2027",
-          "ok": false,
-          "error": "HTTPError: 403 Client Error: Forbidden for url: https://barttorvik.com/getadvstats.php?year=2027&csv=1",
+          "error": "HTTPError: 403 Client Error: Forbidden for url: https://basketball.realgm.com/dleague/stats/2026/Totals/All/points/All/desc/1/Regular_Season",
           "seconds": 0.0
         }
       ],
@@ -349,7 +290,7 @@
         {
           "url": "espn mens-college-basketball 2027",
           "ok": true,
-          "seconds": 55.7
+          "seconds": 27.9
         }
       ],
       "ok": true,
@@ -405,7 +346,7 @@
         {
           "url": "espn womens-college-basketball 2027",
           "ok": true,
-          "seconds": 45.2
+          "seconds": 22.8
         }
       ],
       "ok": true,
@@ -460,7 +401,7 @@
         {
           "url": "espn nba 2027",
           "ok": true,
-          "seconds": 2.4
+          "seconds": 1.9
         }
       ],
       "ok": true,
@@ -515,7 +456,7 @@
         {
           "url": "espn wnba 2026",
           "ok": true,
-          "seconds": 1.8
+          "seconds": 1.2
         }
       ],
       "ok": true,
