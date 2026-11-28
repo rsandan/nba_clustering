@@ -7,7 +7,7 @@ on:
   schedule:
     - cron: "17 11 * * 1"      # Mondays, 3:17 AM Pacific
   push:
-    branches: [update-2026-27]
+    branches: [main]
     paths: [scripts/fetch_data.py, .github/workflows/fetch-data.yml]
 
 permissions:

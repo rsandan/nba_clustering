@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Man Up · Player Style Explorer</title>
+<meta name="description" content="Search any NBA, G League, WNBA or college player and find who plays most like them.">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+  :root { --bg:#f7f7f8; --card:#fff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --soft:#f3f4f6; --accent:#2563eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1017; --card:#151a23; --ink:#f3f4f6; --muted:#9ca3af; --line:#252c38; --soft:#1c2330; --accent:#60a5fa; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
+  main { max-width:1120px; margin:0 auto; padding:28px 18px 48px; }
+  h1 { font-size:2rem; letter-spacing:-.02em; margin:0; }
+  .sub { color:var(--muted); margin:6px 0 18px; max-width:760px; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .tabs button { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:7px 13px; border-radius:999px; font:inherit; font-size:.9rem; cursor:pointer; }
+  .tabs button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .grid { display:grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap:16px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; }
+  #map { height:560px; }
+  @media (max-width: 860px) { #map { height:420px; } }
+  .search { width:100%; padding:11px 14px; border-radius:12px; border:1px solid var(--line); background:var(--soft); color:var(--ink); font:inherit; }
+  .who h2 { margin:14px 0 2px; font-size:1.35rem; }
+  .meta { color:var(--muted); font-size:.9rem; }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; font-size:.82rem; font-weight:600; color:#fff; margin-top:8px; }
+  .blurb { color:var(--muted); font-size:.9rem; margin:6px 0 0; }
+  h3 { font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:16px 0 6px; }
+  ol { margin:0; padding-left:0; list-style:none; }
+  li.comp { display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px solid var(--line); cursor:pointer; }
+  li.comp:first-child { border-top:none; }
+  li.comp .n { font-weight:600; } li.comp .t { color:var(--muted); font-size:.85rem; }
+  .pct { font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap; }
+  .legend { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap:10px; margin-top:16px; }
+  .legend div { font-size:.86rem; color:var(--muted); }
+  .legend b { color:var(--ink); display:flex; align-items:center; gap:7px; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; flex:none; }
+  footer { color:var(--muted); font-size:.82rem; margin-top:22px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Next Man Up</h1>
+  <p class="sub">Seven NBA playing styles, learned from box scores, applied to the G League, WNBA and college
+    basketball. Search a player to see their archetype and the players who play most like them.
+    Similarity is about <em>style relative to each league</em>, not talent.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid">
+    <div class="card"><div id="map"></div></div>
+    <div class="card">
+      <input class="search" id="q" list="names" placeholder="Search a player…" autocomplete="off">
+      <datalist id="names"></datalist>
+      <div class="who" id="who"></div>
+    </div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+const D = /*DATA*/null;
+const F = {player:0, team:1, league:2, arch:3, x:4, y:5, ppg:6, rpg:7, apg:8, mpg:9, g:10, same:11, pro:12, runner:13, hybrid:14};
+const LEAGUES = ["NBA", "G League", "WNBA", "NCAA Men", "NCAA Women"];
+let league = "NBA", picked = null;
+const rows = D.rows;
+const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+const ink = dark ? "#f3f4f6" : "#111827", line = dark ? "#252c38" : "#e5e7eb";
+
+function chip(a) { return `<span class="chip" style="background:${D.colors[a]}">${a}</span>`; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function tabs() {
+  document.getElementById("tabs").innerHTML = LEAGUES.map(l =>
+    `<button class="${l === league ? "on" : ""}" data-l="${l}">${l} <span style="opacity:.6">${D.seasons[l] || ""}</span></button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { league = b.dataset.l; picked = null; draw(); });
+}
+
+function draw() {
+  tabs();
+  const ids = rows.map((r, i) => i).filter(i => rows[i][F.league] === league);
+  document.getElementById("names").innerHTML = ids.map(i => `<option value="${esc(rows[i][F.player])}">`).join("");
+  const traces = D.order.map(a => {
+    const sel = ids.filter(i => rows[i][F.arch] === a);
+    return { type: "scattergl", mode: "markers", name: a, x: sel.map(i => rows[i][F.x]), y: sel.map(i => rows[i][F.y]),
+      customdata: sel, marker: { color: D.colors[a], size: ids.length > 1000 ? 5 : 8, opacity: .8 },
+      text: sel.map(i => `<b>${esc(rows[i][F.player])}</b> · ${esc(rows[i][F.team])}<br>${a}<br>` +
+        `${rows[i][F.ppg]} pts · ${rows[i][F.rpg]} reb · ${rows[i][F.apg]} ast`),
+      hovertemplate: "%{text}<extra></extra>" };
+  });
+  if (picked !== null) {
+    const r = rows[picked], comps = r[F.same].map(c => c[0]);
+    traces.push({ type: "scatter", mode: "lines", hoverinfo: "skip", showlegend: false,
+      x: comps.flatMap(j => [r[F.x], rows[j][F.x], null]), y: comps.flatMap(j => [r[F.y], rows[j][F.y], null]),
+      line: { color: ink, width: 1, dash: "dot" } });
+    traces.push({ type: "scatter", mode: "markers+text", showlegend: false, hoverinfo: "skip",
+      x: [r[F.x]], y: [r[F.y]], text: [r[F.player]], textposition: "top center", textfont: { color: ink, size: 13 },
+      marker: { size: 16, color: D.colors[r[F.arch]], line: { color: ink, width: 2 } } });
+  }
+  Plotly.react("map", traces, {
+    margin: { l: 8, r: 8, t: 8, b: 8 }, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+    xaxis: { visible: false }, yaxis: { visible: false }, showlegend: false, hovermode: "closest",
+    hoverlabel: { bgcolor: dark ? "#151a23" : "#fff", font: { color: ink } }, dragmode: "pan",
+  }, { displayModeBar: false, responsive: true, scrollZoom: true });
+  document.getElementById("map").on("plotly_click", e => { const i = e.points[0].customdata; if (i !== undefined) pick(i); });
+  who();
+}
+
+function compList(list) {
+  return "<ol>" + list.map(([j, m]) => `<li class="comp" data-i="${j}"><span><span class="n">${esc(rows[j][F.player])}</span>
+    <span class="t"> · ${esc(rows[j][F.team])} · ${rows[j][F.arch]}</span></span><span class="pct">${m.toFixed(0)}%</span></li>`).join("") + "</ol>";
+}
+
+function who() {
+  const el = document.getElementById("who");
+  if (picked === null) {
+    el.innerHTML = `<p class="meta" style="margin-top:14px">Pick a player from the search box or tap a dot on the map.
+      Match %: 50% is as close as a typical NBA player's top-25 comp; 100% is closer than any.</p>`;
+    return;
+  }
+  const r = rows[picked];
+  const pro = { "NBA": "NBA", "G League": "NBA", "NCAA Men": "NBA", "WNBA": "WNBA", "NCAA Women": "WNBA" }[r[F.league]];
+  el.innerHTML = `<h2>${esc(r[F.player])}</h2>
+    <div class="meta">${esc(r[F.team])} · ${r[F.league]} ${D.seasons[r[F.league]] || ""} · ${r[F.g]} games, ${r[F.mpg]} min</div>
+    <div class="meta">${r[F.ppg]} pts · ${r[F.rpg]} reb · ${r[F.apg]} ast per game</div>
+    ${chip(r[F.arch])}${r[F.hybrid] ? ` <span class="meta">with a lot of ${r[F.runner]}</span>` : ""}
+    <p class="blurb">${D.blurbs[r[F.arch]]}</p>
+    <h3>Plays most like (${r[F.league]})</h3>${compList(r[F.same])}
+    ${r[F.pro].length ? `<h3>Closest ${pro} comps</h3>${compList(r[F.pro])}` : ""}`;
+  el.querySelectorAll("li.comp").forEach(li => li.onclick = () => {
+    const j = +li.dataset.i; league = rows[j][F.league]; pick(j);
+  });
+}
+
+function pick(i) { picked = i; league = rows[i][F.league]; draw(); }
+
+document.getElementById("q").addEventListener("change", e => {
+  const v = e.target.value.trim().toLowerCase();
+  let i = rows.findIndex(r => r[F.league] === league && r[F.player].toLowerCase() === v);
+  if (i < 0) i = rows.findIndex(r => r[F.player].toLowerCase() === v);
+  if (i < 0) i = rows.findIndex(r => r[F.player].toLowerCase().includes(v));
+  if (i >= 0) { pick(i); e.target.value = ""; }
+});
+document.getElementById("legend").innerHTML = D.order.map(a =>
+  `<div><b><span class="dot" style="background:${D.colors[a]}"></span>${a}</b>${D.blurbs[a]}</div>`).join("");
+document.getElementById("foot").innerHTML = `${esc(D.note)} · Method and code:
+  <a href="https://github.com/rsandan/nba_clustering">github.com/rsandan/nba_clustering</a>`;
+const start = rows.findIndex(r => r[F.player] === "Nikola Jokić");
+if (start >= 0) pick(start); else draw();
+</script>
+</body>
+</html>
