@@ -1,0 +1,553 @@
+{
+  "fetched_at": "2026-11-28T17:30:03+00:00",
+  "datasets": {
+    "nba_per_game": {
+      "attempts": [
+        {
+          "url": "https://www.basketball-reference.com/leagues/NBA_2027_per_game.html",
+          "ok": true,
+          "seconds": 0.3
+        }
+      ],
+      "ok": true,
+      "source": "https://www.basketball-reference.com/leagues/NBA_2027_per_game.html",
+      "rows": 490,
+      "columns": [
+        "Rk",
+        "Player",
+        "Age",
+        "Team",
+        "Pos",
+        "G",
+        "GS",
+        "MP",
+        "FG",
+        "FGA",
+        "FG%",
+        "3P",
+        "3PA",
+        "3P%",
+        "2P",
+        "2PA",
+        "2P%",
+        "eFG%",
+        "FT",
+        "FTA",
+        "FT%",
+        "ORB",
+        "DRB",
+        "TRB",
+        "AST",
+        "STL",
+        "BLK",
+        "TOV",
+        "PF",
+        "PTS",
+        "Awards"
+      ]
+    },
+    "nba_per_poss": {
+      "attempts": [
+        {
+          "url": "https://www.basketball-reference.com/leagues/NBA_2027_per_poss.html",
+          "ok": false,
+          "error": "ImportError: `Import beautifulsoup4` failed.  Use pip, conda, or your preferred package management tool to install the beautifulsoup4 package.",
+          "seconds": 4.1
+        }
+      ],
+      "ok": false
+    },
+    "nba_advanced": {
+      "attempts": [
+        {
+          "url": "https://www.basketball-reference.com/leagues/NBA_2027_advanced.html",
+          "ok": true,
+          "seconds": 4.1
+        }
+      ],
+      "ok": true,
+      "source": "https://www.basketball-reference.com/leagues/NBA_2027_advanced.html",
+      "rows": 490,
+      "columns": [
+        "Rk",
+        "Player",
+        "Age",
+        "Team",
+        "Pos",
+        "G",
+        "GS",
+        "MP",
+        "PER",
+        "TS%",
+        "3PAr",
+        "FTr",
+        "ORB%",
+        "DRB%",
+        "TRB%",
+        "AST%",
+        "STL%",
+        "BLK%",
+        "TOV%",
+        "USG%",
+        "OWS",
+        "DWS",
+        "WS",
+        "WS/48",
+        "OBPM",
+        "DBPM",
+        "BPM",
+        "VORP",
+        "Awards"
+      ]
+    },
+    "nba_api_base": {
+      "attempts": [
+        {
+          "url": "stats.nba.com LeagueDashPlayerStats 00 Base",
+          "ok": false,
+          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
+          "seconds": 60.1
+        }
+      ],
+      "ok": false
+    },
+    "nba_api_adv": {
+      "attempts": [
+        {
+          "url": "stats.nba.com LeagueDashPlayerStats 00 Advanced",
+          "ok": false,
+          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
+          "seconds": 60.1
+        }
+      ],
+      "ok": false
+    },
+    "wnba_per_game": {
+      "attempts": [
+        {
+          "url": "https://www.basketball-reference.com/wnba/years/2026_per_game.html",
+          "ok": true,
+          "seconds": 0.1
+        }
+      ],
+      "ok": true,
+      "source": "https://www.basketball-reference.com/wnba/years/2026_per_game.html",
+      "rows": 281,
+      "columns": [
+        "Player",
+        "Team",
+        "Pos",
+        "G",
+        "MP",
+        "G.1",
+        "GS",
+        "MP.1",
+        "FG",
+        "FGA",
+        "FG%",
+        "3P",
+        "3PA",
+        "3P%",
+        "2P",
+        "2PA",
+        "2P%",
+        "FT",
+        "FTA",
+        "FT%",
+        "ORB",
+        "TRB",
+        "AST",
+        "STL",
+        "BLK",
+        "TOV",
+        "PF",
+        "PTS"
+      ]
+    },
+    "wnba_advanced": {
+      "attempts": [
+        {
+          "url": "https://www.basketball-reference.com/wnba/years/2026_advanced.html",
+          "ok": true,
+          "seconds": 4.0
+        }
+      ],
+      "ok": true,
+      "source": "https://www.basketball-reference.com/wnba/years/2026_advanced.html",
+      "rows": 281,
+      "columns": [
+        "Player",
+        "Team",
+        "Pos",
+        "G",
+        "MP",
+        "G.1",
+        "MP.1",
+        "PER",
+        "TS%",
+        "eFG%",
+        "3PAr",
+        "FTr",
+        "ORB%",
+        "TRB%",
+        "AST%",
+        "STL%",
+        "BLK%",
+        "TOV%",
+        "USG%",
+        "ORtg",
+        "DRtg",
+        "Unnamed: 21",
+        "OWS",
+        "DWS",
+        "WS",
+        "WS/40"
+      ]
+    },
+    "wnba_totals": {
+      "attempts": [
+        {
+          "url": "https://www.basketball-reference.com/wnba/years/2026_totals.html",
+          "ok": true,
+          "seconds": 4.1
+        }
+      ],
+      "ok": true,
+      "source": "https://www.basketball-reference.com/wnba/years/2026_totals.html",
+      "rows": 281,
+      "columns": [
+        "Player",
+        "Team",
+        "Pos",
+        "G",
+        "MP",
+        "G.1",
+        "GS",
+        "MP.1",
+        "FG",
+        "FGA",
+        "FG%",
+        "3P",
+        "3PA",
+        "3P%",
+        "2P",
+        "2PA",
+        "2P%",
+        "FT",
+        "FTA",
+        "FT%",
+        "ORB",
+        "TRB",
+        "AST",
+        "STL",
+        "BLK",
+        "TOV",
+        "PF",
+        "PTS"
+      ]
+    },
+    "wnba_api_base": {
+      "attempts": [
+        {
+          "url": "stats.nba.com LeagueDashPlayerStats 10 Base",
+          "ok": false,
+          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
+          "seconds": 60.1
+        }
+      ],
+      "ok": false
+    },
+    "wnba_api_adv": {
+      "attempts": [
+        {
+          "url": "stats.nba.com LeagueDashPlayerStats 10 Advanced",
+          "ok": false,
+          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
+          "seconds": 60.1
+        }
+      ],
+      "ok": false
+    },
+    "gleague_api_base": {
+      "attempts": [
+        {
+          "url": "stats.nba.com LeagueDashPlayerStats 20 Base 2026-27",
+          "ok": false,
+          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
+          "seconds": 60.1
+        }
+      ],
+      "ok": false
+    },
+    "gleague_api_adv": {
+      "attempts": [
+        {
+          "url": "stats.nba.com LeagueDashPlayerStats 20 Advanced 2026-27",
+          "ok": false,
+          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
+          "seconds": 60.0
+        }
+      ],
+      "ok": false
+    },
+    "gleague_prev_api_base": {
+      "attempts": [
+        {
+          "url": "stats.nba.com LeagueDashPlayerStats 20 Base 2025-26",
+          "ok": false,
+          "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=60)",
+          "seconds": 60.2
+        }
+      ],
+      "ok": false
+    },
+    "gleague_bref_per_game": {
+      "attempts": [
+        {
+          "url": "https://www.basketball-reference.com/gleague/years/2027_per_game.html",
+          "ok": true,
+          "seconds": 0.3
+        }
+      ],
+      "ok": true,
+      "source": "https://www.basketball-reference.com/gleague/years/2027_per_game.html",
+      "rows": 26,
+      "columns": [
+        "Season",
+        "Champion",
+        "MVP",
+        "Rookie of the Year",
+        "Points",
+        "Rebounds",
+        "Assists"
+      ]
+    },
+    "gleague_espn": {
+      "attempts": [
+        {
+          "url": "espn nba-development 2027",
+          "ok": false,
+          "error": "RuntimeError: empty table",
+          "seconds": 0.7
+        }
+      ],
+      "ok": false
+    },
+    "ncaam_torvik": {
+      "attempts": [
+        {
+          "url": "barttorvik getadvstats 2027",
+          "ok": false,
+          "error": "HTTPError: 403 Client Error: Forbidden for url: https://barttorvik.com/getadvstats.php?year=2027&csv=1",
+          "seconds": 0.0
+        }
+      ],
+      "ok": false
+    },
+    "ncaam_espn": {
+      "attempts": [
+        {
+          "url": "espn mens-college-basketball 2027",
+          "ok": true,
+          "seconds": 55.7
+        }
+      ],
+      "ok": true,
+      "source": "espn mens-college-basketball 2027",
+      "rows": 8662,
+      "columns": [
+        "espn_id",
+        "player",
+        "team",
+        "position",
+        "general.gamesPlayed",
+        "general.avgMinutes",
+        "general.avgFouls",
+        "general.flagrantFouls",
+        "general.technicalFouls",
+        "general.ejections",
+        "general.doubleDouble",
+        "general.tripleDouble",
+        "general.PER",
+        "general.minutes",
+        "general.rebounds",
+        "general.fouls",
+        "general.avgRebounds",
+        "offensive.avgPoints",
+        "offensive.avgFieldGoalsMade",
+        "offensive.avgFieldGoalsAttempted",
+        "offensive.fieldGoalPct",
+        "offensive.avgThreePointFieldGoalsMade",
+        "offensive.avgThreePointFieldGoalsAttempted",
+        "offensive.threePointFieldGoalPct",
+        "offensive.avgFreeThrowsMade",
+        "offensive.avgFreeThrowsAttempted",
+        "offensive.freeThrowPct",
+        "offensive.avgAssists",
+        "offensive.avgTurnovers",
+        "offensive.points",
+        "offensive.fieldGoalsMade",
+        "offensive.fieldGoalsAttempted",
+        "offensive.threePointFieldGoalsMade",
+        "offensive.threePointFieldGoalsAttempted",
+        "offensive.freeThrowsMade",
+        "offensive.freeThrowsAttempted",
+        "offensive.assists",
+        "offensive.turnovers",
+        "defensive.avgSteals",
+        "defensive.avgBlocks",
+        "defensive.steals",
+        "defensive.blocks"
+      ]
+    },
+    "ncaaw_espn": {
+      "attempts": [
+        {
+          "url": "espn womens-college-basketball 2027",
+          "ok": true,
+          "seconds": 45.2
+        }
+      ],
+      "ok": true,
+      "source": "espn womens-college-basketball 2027",
+      "rows": 7185,
+      "columns": [
+        "espn_id",
+        "player",
+        "team",
+        "position",
+        "general.gamesPlayed",
+        "general.avgMinutes",
+        "general.avgFouls",
+        "general.technicalFouls",
+        "general.ejections",
+        "general.doubleDouble",
+        "general.tripleDouble",
+        "general.PER",
+        "general.minutes",
+        "general.rebounds",
+        "general.fouls",
+        "general.avgRebounds",
+        "offensive.avgPoints",
+        "offensive.avgFieldGoalsMade",
+        "offensive.avgFieldGoalsAttempted",
+        "offensive.fieldGoalPct",
+        "offensive.avgThreePointFieldGoalsMade",
+        "offensive.avgThreePointFieldGoalsAttempted",
+        "offensive.threePointFieldGoalPct",
+        "offensive.avgFreeThrowsMade",
+        "offensive.avgFreeThrowsAttempted",
+        "offensive.freeThrowPct",
+        "offensive.avgAssists",
+        "offensive.avgTurnovers",
+        "offensive.points",
+        "offensive.fieldGoalsMade",
+        "offensive.fieldGoalsAttempted",
+        "offensive.threePointFieldGoalsMade",
+        "offensive.threePointFieldGoalsAttempted",
+        "offensive.freeThrowsMade",
+        "offensive.freeThrowsAttempted",
+        "offensive.assists",
+        "offensive.turnovers",
+        "defensive.avgSteals",
+        "defensive.avgBlocks",
+        "defensive.steals",
+        "defensive.blocks"
+      ]
+    },
+    "nba_espn": {
+      "attempts": [
+        {
+          "url": "espn nba 2027",
+          "ok": true,
+          "seconds": 2.4
+        }
+      ],
+      "ok": true,
+      "source": "espn nba 2027",
+      "rows": 484,
+      "columns": [
+        "espn_id",
+        "player",
+        "team",
+        "position",
+        "general.gamesPlayed",
+        "general.avgMinutes",
+        "general.avgFouls",
+        "general.flagrantFouls",
+        "general.technicalFouls",
+        "general.ejections",
+        "general.doubleDouble",
+        "general.tripleDouble",
+        "general.minutes",
+        "general.rebounds",
+        "general.fouls",
+        "general.avgRebounds",
+        "offensive.avgPoints",
+        "offensive.avgFieldGoalsMade",
+        "offensive.avgFieldGoalsAttempted",
+        "offensive.fieldGoalPct",
+        "offensive.avgThreePointFieldGoalsMade",
+        "offensive.avgThreePointFieldGoalsAttempted",
+        "offensive.threePointFieldGoalPct",
+        "offensive.avgFreeThrowsMade",
+        "offensive.avgFreeThrowsAttempted",
+        "offensive.freeThrowPct",
+        "offensive.avgAssists",
+        "offensive.avgTurnovers",
+        "offensive.points",
+        "offensive.fieldGoalsMade",
+        "offensive.fieldGoalsAttempted",
+        "offensive.threePointFieldGoalsMade",
+        "offensive.threePointFieldGoalsAttempted",
+        "offensive.freeThrowsMade",
+        "offensive.freeThrowsAttempted",
+        "offensive.assists",
+        "offensive.turnovers",
+        "defensive.avgSteals",
+        "defensive.avgBlocks",
+        "defensive.steals",
+        "defensive.blocks"
+      ]
+    },
+    "wnba_espn": {
+      "attempts": [
+        {
+          "url": "espn wnba 2026",
+          "ok": true,
+          "seconds": 1.8
+        }
+      ],
+      "ok": true,
+      "source": "espn wnba 2026",
+      "rows": 238,
+      "columns": [
+        "espn_id",
+        "player",
+        "team",
+        "position",
+        "general.gamesPlayed",
+        "general.avgMinutes",
+        "general.doubleDouble",
+        "general.tripleDouble",
+        "general.PER",
+        "general.avgRebounds",
+        "offensive.points",
+        "offensive.avgPoints",
+        "offensive.avgFieldGoalsMade",
+        "offensive.avgFieldGoalsAttempted",
+        "offensive.fieldGoalPct",
+        "offensive.avgThreePointFieldGoalsMade",
+        "offensive.avgThreePointFieldGoalsAttempted",
+        "offensive.threePointFieldGoalPct",
+        "offensive.avgFreeThrowsMade",
+        "offensive.avgFreeThrowsAttempted",
+        "offensive.freeThrowPct",
+        "offensive.avgAssists",
+        "offensive.avgTurnovers",
+        "defensive.avgSteals",
+        "defensive.avgBlocks"
+      ]
+    }
+  }
+}
