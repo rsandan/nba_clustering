@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-11-28T17:46:34+00:00",
+  "fetched_at": "2026-11-28T18:00:11+00:00",
   "datasets": {
     "nba_totals": {
       "attempts": [
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2027_totals.html",
           "ok": true,
-          "seconds": 0.8
+          "seconds": 1.0
         }
       ],
       "ok": true,
@@ -53,7 +53,7 @@
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2027_per_game.html",
           "ok": true,
-          "seconds": 4.1
+          "seconds": 4.2
         }
       ],
       "ok": true,
@@ -99,7 +99,7 @@
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2027_advanced.html",
           "ok": true,
-          "seconds": 4.1
+          "seconds": 4.0
         }
       ],
       "ok": true,
@@ -143,7 +143,7 @@
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2026_totals.html",
           "ok": true,
-          "seconds": 4.6
+          "seconds": 4.7
         }
       ],
       "ok": true,
@@ -190,7 +190,7 @@
         {
           "url": "https://www.basketball-reference.com/wnba/years/2026_totals.html",
           "ok": true,
-          "seconds": 3.6
+          "seconds": 3.4
         }
       ],
       "ok": true,
@@ -231,7 +231,7 @@
         {
           "url": "https://www.basketball-reference.com/wnba/years/2026_advanced.html",
           "ok": true,
-          "seconds": 3.8
+          "seconds": 3.9
         }
       ],
       "ok": true,
@@ -281,7 +281,7 @@
         {
           "url": "stats.gleague.nba.com 2025-26",
           "ok": true,
-          "seconds": 0.6
+          "seconds": 0.2
         }
       ],
       "ok": true,
@@ -382,7 +382,7 @@
         {
           "url": "https://www.basketball-reference.com/gleague/",
           "ok": true,
-          "seconds": 4.0
+          "seconds": 4.1
         }
       ],
       "ok": true,
@@ -400,7 +400,7 @@
         {
           "url": "espn mens-college-basketball 2027",
           "ok": true,
-          "seconds": 28.2
+          "seconds": 29.7
         }
       ],
       "ok": true,
@@ -456,7 +456,7 @@
         {
           "url": "espn womens-college-basketball 2027",
           "ok": true,
-          "seconds": 23.2
+          "seconds": 24.0
         }
       ],
       "ok": true,
@@ -511,7 +511,7 @@
         {
           "url": "espn nba 2027",
           "ok": true,
-          "seconds": 1.9
+          "seconds": 2.0
         }
       ],
       "ok": true,
