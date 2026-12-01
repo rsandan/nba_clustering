@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-11-28T18:00:11+00:00",
+  "fetched_at": "2026-12-01T00:04:47+00:00",
   "datasets": {
     "nba_totals": {
       "attempts": [
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2027_totals.html",
           "ok": true,
-          "seconds": 1.0
+          "seconds": 0.9
         }
       ],
       "ok": true,
@@ -99,7 +99,7 @@
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2027_advanced.html",
           "ok": true,
-          "seconds": 4.0
+          "seconds": 4.2
         }
       ],
       "ok": true,
@@ -190,7 +190,7 @@
         {
           "url": "https://www.basketball-reference.com/wnba/years/2026_totals.html",
           "ok": true,
-          "seconds": 3.4
+          "seconds": 3.6
         }
       ],
       "ok": true,
@@ -271,7 +271,7 @@
           "url": "stats.gleague.nba.com 2026-27",
           "ok": false,
           "error": "RuntimeError: empty table",
-          "seconds": 0.6
+          "seconds": 1.1
         }
       ],
       "ok": false
@@ -281,7 +281,7 @@
         {
           "url": "stats.gleague.nba.com 2025-26",
           "ok": true,
-          "seconds": 0.2
+          "seconds": 1.5
         }
       ],
       "ok": true,
@@ -364,7 +364,7 @@
         {
           "url": "https://www.basketball-reference.com/gleague/years/2026.html",
           "ok": true,
-          "seconds": 4.3
+          "seconds": 5.0
         }
       ],
       "ok": true,
@@ -400,12 +400,12 @@
         {
           "url": "espn mens-college-basketball 2027",
           "ok": true,
-          "seconds": 29.7
+          "seconds": 57.1
         }
       ],
       "ok": true,
       "source": "espn mens-college-basketball 2027",
-      "rows": 8662,
+      "rows": 8807,
       "columns": [
         "espn_id",
         "player",
@@ -456,12 +456,12 @@
         {
           "url": "espn womens-college-basketball 2027",
           "ok": true,
-          "seconds": 24.0
+          "seconds": 45.7
         }
       ],
       "ok": true,
       "source": "espn womens-college-basketball 2027",
-      "rows": 7185,
+      "rows": 7358,
       "columns": [
         "espn_id",
         "player",
@@ -511,7 +511,7 @@
         {
           "url": "espn nba 2027",
           "ok": true,
-          "seconds": 2.0
+          "seconds": 2.1
         }
       ],
       "ok": true,
@@ -566,7 +566,7 @@
         {
           "url": "espn wnba 2026",
           "ok": true,
-          "seconds": 1.3
+          "seconds": 1.9
         }
       ],
       "ok": true,
