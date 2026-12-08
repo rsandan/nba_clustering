@@ -1,17 +1,17 @@
 {
-  "fetched_at": "2026-12-01T00:04:47+00:00",
+  "fetched_at": "2026-12-08T00:31:09+00:00",
   "datasets": {
     "nba_totals": {
       "attempts": [
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2027_totals.html",
           "ok": true,
-          "seconds": 0.9
+          "seconds": 1.4
         }
       ],
       "ok": true,
       "source": "https://www.basketball-reference.com/leagues/NBA_2027_totals.html",
-      "rows": 490,
+      "rows": 497,
       "columns": [
         "ranker",
         "name_display",
@@ -53,12 +53,12 @@
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2027_per_game.html",
           "ok": true,
-          "seconds": 4.2
+          "seconds": 4.1
         }
       ],
       "ok": true,
       "source": "https://www.basketball-reference.com/leagues/NBA_2027_per_game.html",
-      "rows": 490,
+      "rows": 497,
       "columns": [
         "ranker",
         "name_display",
@@ -99,12 +99,12 @@
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2027_advanced.html",
           "ok": true,
-          "seconds": 4.2
+          "seconds": 4.1
         }
       ],
       "ok": true,
       "source": "https://www.basketball-reference.com/leagues/NBA_2027_advanced.html",
-      "rows": 490,
+      "rows": 497,
       "columns": [
         "ranker",
         "name_display",
@@ -143,7 +143,7 @@
         {
           "url": "https://www.basketball-reference.com/leagues/NBA_2026_totals.html",
           "ok": true,
-          "seconds": 4.7
+          "seconds": 5.0
         }
       ],
       "ok": true,
@@ -190,7 +190,7 @@
         {
           "url": "https://www.basketball-reference.com/wnba/years/2026_totals.html",
           "ok": true,
-          "seconds": 3.6
+          "seconds": 3.0
         }
       ],
       "ok": true,
@@ -271,7 +271,7 @@
           "url": "stats.gleague.nba.com 2026-27",
           "ok": false,
           "error": "RuntimeError: empty table",
-          "seconds": 1.1
+          "seconds": 1.0
         }
       ],
       "ok": false
@@ -281,7 +281,7 @@
         {
           "url": "stats.gleague.nba.com 2025-26",
           "ok": true,
-          "seconds": 1.5
+          "seconds": 1.0
         }
       ],
       "ok": true,
@@ -364,7 +364,7 @@
         {
           "url": "https://www.basketball-reference.com/gleague/years/2026.html",
           "ok": true,
-          "seconds": 5.0
+          "seconds": 4.4
         }
       ],
       "ok": true,
@@ -387,7 +387,7 @@
       ],
       "ok": true,
       "source": "https://www.basketball-reference.com/gleague/",
-      "rows": 11,
+      "rows": 13,
       "columns": [
         "id",
         "rows",
@@ -400,12 +400,12 @@
         {
           "url": "espn mens-college-basketball 2027",
           "ok": true,
-          "seconds": 57.1
+          "seconds": 59.3
         }
       ],
       "ok": true,
       "source": "espn mens-college-basketball 2027",
-      "rows": 8807,
+      "rows": 9276,
       "columns": [
         "espn_id",
         "player",
@@ -456,12 +456,12 @@
         {
           "url": "espn womens-college-basketball 2027",
           "ok": true,
-          "seconds": 45.7
+          "seconds": 49.2
         }
       ],
       "ok": true,
       "source": "espn womens-college-basketball 2027",
-      "rows": 7358,
+      "rows": 7634,
       "columns": [
         "espn_id",
         "player",
@@ -511,12 +511,12 @@
         {
           "url": "espn nba 2027",
           "ok": true,
-          "seconds": 2.1
+          "seconds": 2.0
         }
       ],
       "ok": true,
       "source": "espn nba 2027",
-      "rows": 484,
+      "rows": 491,
       "columns": [
         "espn_id",
         "player",
@@ -566,7 +566,7 @@
         {
           "url": "espn wnba 2026",
           "ok": true,
-          "seconds": 1.9
+          "seconds": 1.8
         }
       ],
       "ok": true,
